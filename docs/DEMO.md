@@ -1,15 +1,56 @@
-# Two-minute demo script
+# Two-minute demo
 
-Use a live run for the recording. Numbers in Claude's findings can change between runs; narrate the mechanism, then point at whatever the run actually returns.
+The `/story` page is the recommended route for the two-minute video. It replays a real recorded run, so it makes no Modal or Claude calls and does not depend on a GPU cold start. A live-run script is kept below as a fallback.
 
-## Before recording
+## Recorded story route — recommended
+
+Open <http://localhost:3000/story>. The story has **15 snap-aligned beats**, one clean landing point per narration step. A chapter rail, beat counter, progress bar and Next/Previous controls sit at the bottom.
+
+### Controls
+
+| Action | Control |
+|---|---|
+| Next beat | `Space`, `↓`, `→`, `PageDown`, mouse wheel / trackpad down, or **Next** |
+| Previous beat | `↑`, `←`, `PageUp`, mouse wheel / trackpad up, or the back arrow |
+| Jump to a chapter | Click **Situation**, **Task**, **Action** or **Result** in the bottom rail |
+| First / last beat | `Home` / `End` |
+| Replay from the end | **Replay** |
+| Before/after sliders | Drag horizontally, or focus the image and use `←` / `→` |
+
+One wheel gesture or key press advances exactly one beat. Chapter jumps of more than two beats jump immediately; short moves scroll smoothly. `prefers-reduced-motion` disables the transitions and animations.
+
+### 120-second shot list
+
+| Time | Beat | On screen | Narration cue |
+|---|---|---|---|
+| 0:00–0:07 | 01 · Situation | Fort Myers Beach, December 2021 | “After a hurricane, the hard question is not what happened. It is where to look first.” |
+| 0:07–0:14 | 02 · Situation | Wipe to the same streets after Ian | “Then Hurricane Ian arrived. Same streets, two days after landfall.” |
+| 0:14–0:20 | 03 · Situation | After image, 452 images copy | “One NOAA flight returned 452 large images. Somebody has to study every one.” |
+| 0:20–0:26 | 04 · Situation | After image, tighter crop | “The hard part is not seeing. It is deciding what deserves attention first.” |
+| 0:26–0:33 | 05 · Task | Cape Coral image, no grid | “So take one of those images — Cape Coral, the day after landfall.” |
+| 0:33–0:40 | 06 · Task | 256 counter sweeps the grid | “Check all of it. Two hundred and fifty-six sectors. No skipping water, trees or empty ground.” |
+| 0:40–0:47 | 07 · Task | Three zones light up | “Give people a short list: three places at most, with evidence, doubts and what to check.” |
+| 0:47–0:55 | 08 · Action | Claude’s search labels | “Claude decides what to look for: collapsed houses, debris, roofs torn off — contrasted with intact homes and construction.” |
+| 0:55–1:03 | 09 · Action | Four GPU bars fill; heatmap spreads | “Modal puts the image on four T4 GPUs. All 256 sectors scored in one point two seconds.” |
+| 1:03–1:11 | 10 · Action | Four full-resolution crops appear | “A high score is not an answer. Claude asks for closer looks at the four sectors it doubts.” |
+| 1:11–1:19 | 11 · Action | Three zone badges; M6 crop dims to ruled out | “Three to check. One ruled out. M6 looks like a house still being built.” |
+| 1:19–1:26 | 12 · Result | Headline: 17.5 seconds | “From a whole neighbourhood to three places in 17.5 seconds. Warm screening was 3.8 times faster across four GPUs — 1.6 seconds instead of 6.1.” |
+| 1:26–1:39 | 13 · Result | P6 slider — drag right | “Its first choice was P6. But nine months earlier that lot was empty, so it was probably still being built. The agent never saw the before picture.” |
+| 1:39–1:47 | 14 · Result | M6 slider — drag right | “M6 is the same story: an empty field before, which fits what the agent concluded after looking closer.” |
+| 1:47–2:00 | 15 · Result | Closing line and **Run it live** | “FIRSTLIGHT does not replace the people who decide. It gets them to the right picture sooner. Next, we give the agent the before picture too.” |
+
+## Live-run fallback
+
+Use this only if you want to show a fresh run. Numbers in Claude’s findings change between runs; narrate the mechanism, then point at what the run actually returns.
+
+### Before recording
 
 - [ ] `npm run start` is serving <http://localhost:3000> and the deployed Modal worker shows four tasks (`modal app list`).
 - [ ] Make the GitHub repository public or invite the judges. It is currently private.
-- [ ] Close other GPU-heavy apps; leave about $2.16/hour of warm T4 capacity running only for the recording window.
+- [ ] Leave about $2.16/hour of warm T4 capacity running only for the recording window.
 - [ ] Rehearse once so the page is warm. Do not show `.env.local` or the terminal.
 
-## Script
+### Script
 
 | Time | Picture | Say |
 |---|---|---|
@@ -24,7 +65,8 @@ Use a live run for the recording. Numbers in Claude's findings can change betwee
 ## Accuracy guardrails
 
 - Say **candidate**, **possible**, **rank for a closer look** — never “confirmed damage”.
-- Do not call the scene Sanibel or the causeway. It is one NOAA tile in Cape Coral, Lee County, Florida.
-- Do not claim a four-GPU speed-up from a run that used one container. Use the measured benchmark numbers above or read the current **Benchmark** dialog.
-- Mention that end-to-end latency is 19–24 seconds, not under ten.
-- Mention that each run spends Modal and Anthropic credit and the local demo has no login.
+- In the live app, the scene is one NOAA tile in Cape Coral, Lee County, Florida — not Sanibel or the causeway. The story’s opening before/after is Fort Myers Beach; keep the two locations distinct.
+- Do not claim a four-GPU speed-up from a run that used one container. Use the measured benchmark numbers or read the current **Benchmark** dialog.
+- The story’s P6 point is important: the wreckage is real, but the December 2021 image shows an empty lot, so it was probably a house under construction. The live agent does not see before pictures.
+- Mention that end-to-end live latency is 19–24 seconds, not under ten. The story replays a recorded 17.5-second run; the 3.8× figure is warm screening only.
+- Mention that each live run spends Modal and Anthropic credit and the local demo has no login. The recorded story costs nothing.

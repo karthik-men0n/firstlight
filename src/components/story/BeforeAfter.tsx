@@ -16,6 +16,7 @@ export function BeforeAfter({ sector, alt }: { sector: "p6" | "m6"; alt: string 
       <span className={styles.tagRight}>29 Sep 2022</span>
       <input
         aria-label={`Compare before and after: ${alt}`}
+        aria-valuetext={`${split}% before image`}
         max={100}
         min={0}
         onChange={(event) => setSplit(Number(event.target.value))}
