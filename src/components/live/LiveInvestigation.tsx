@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronRight, Gauge } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
@@ -177,6 +178,9 @@ export function LiveInvestigation({ benchmark }: LiveInvestigationProps) {
             <span className="live-dot" aria-hidden="true" />
             {pill.label}
           </span>
+          <Link className="topbar-button" href="/story" style={{ textDecoration: "none" }}>
+            Story
+          </Link>
           <button
             className="topbar-button"
             onClick={() => setModal("method")}

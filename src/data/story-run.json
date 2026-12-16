@@ -1,0 +1,1338 @@
+{
+ "recordedAt": "2026-12-16",
+ "totalMs": 17475,
+ "containers": 4,
+ "screenMs": 1195,
+ "decisions": [
+  {
+   "tool": "screen_scene",
+   "reason": "Find collapsed/debris-strewn houses among canal-side residential lots.",
+   "detail": "a destroyed house with scattered debris, a house with roof torn off, storm debris piles"
+  },
+  {
+   "tool": "inspect_sectors",
+   "reason": "P6 looks like a wrecked house; M6 may be construction; P16/J16 top scores.",
+   "detail": "P6, M6, P16, J16 \u00c2\u00b7 a destroyed house with scattered debris, a house with roof torn off, storm debris piles"
+  }
+ ],
+ "sectors": {
+  "A9": {
+   "score": 0.0633,
+   "order": 0,
+   "gpu": 0
+  },
+  "B9": {
+   "score": 0.0539,
+   "order": 0,
+   "gpu": 0
+  },
+  "C9": {
+   "score": 0.1003,
+   "order": 0,
+   "gpu": 0
+  },
+  "D9": {
+   "score": 0.0002,
+   "order": 0,
+   "gpu": 0
+  },
+  "E9": {
+   "score": 0.0204,
+   "order": 0,
+   "gpu": 0
+  },
+  "F9": {
+   "score": 0.2729,
+   "order": 0,
+   "gpu": 0
+  },
+  "G9": {
+   "score": 0.1302,
+   "order": 0,
+   "gpu": 0
+  },
+  "H9": {
+   "score": 0.9511,
+   "order": 0,
+   "gpu": 0
+  },
+  "I9": {
+   "score": 0.9389,
+   "order": 0,
+   "gpu": 0
+  },
+  "J9": {
+   "score": 0.7804,
+   "order": 0,
+   "gpu": 0
+  },
+  "K9": {
+   "score": 0.8656,
+   "order": 0,
+   "gpu": 0
+  },
+  "L9": {
+   "score": 0.6557,
+   "order": 0,
+   "gpu": 0
+  },
+  "M9": {
+   "score": 0.8607,
+   "order": 0,
+   "gpu": 0
+  },
+  "N9": {
+   "score": 0.462,
+   "order": 0,
+   "gpu": 0
+  },
+  "O9": {
+   "score": 0.2512,
+   "order": 0,
+   "gpu": 0
+  },
+  "P9": {
+   "score": 0.991,
+   "order": 0,
+   "gpu": 0
+  },
+  "A10": {
+   "score": 0.0183,
+   "order": 0,
+   "gpu": 0
+  },
+  "B10": {
+   "score": 0.037,
+   "order": 0,
+   "gpu": 0
+  },
+  "C10": {
+   "score": 0.0434,
+   "order": 0,
+   "gpu": 0
+  },
+  "D10": {
+   "score": 0.0005,
+   "order": 0,
+   "gpu": 0
+  },
+  "E10": {
+   "score": 0.0648,
+   "order": 0,
+   "gpu": 0
+  },
+  "F10": {
+   "score": 0.0106,
+   "order": 0,
+   "gpu": 0
+  },
+  "G10": {
+   "score": 0.2753,
+   "order": 0,
+   "gpu": 0
+  },
+  "H10": {
+   "score": 0.0199,
+   "order": 0,
+   "gpu": 0
+  },
+  "I10": {
+   "score": 0.8997,
+   "order": 0,
+   "gpu": 0
+  },
+  "J10": {
+   "score": 0.8337,
+   "order": 0,
+   "gpu": 0
+  },
+  "K10": {
+   "score": 0.2743,
+   "order": 0,
+   "gpu": 0
+  },
+  "L10": {
+   "score": 0.9227,
+   "order": 0,
+   "gpu": 0
+  },
+  "M10": {
+   "score": 0.954,
+   "order": 0,
+   "gpu": 0
+  },
+  "N10": {
+   "score": 0.7391,
+   "order": 0,
+   "gpu": 0
+  },
+  "O10": {
+   "score": 0.1708,
+   "order": 0,
+   "gpu": 0
+  },
+  "P10": {
+   "score": 0.0232,
+   "order": 0,
+   "gpu": 0
+  },
+  "A3": {
+   "score": 0.0411,
+   "order": 1,
+   "gpu": 1
+  },
+  "B3": {
+   "score": 0.033,
+   "order": 1,
+   "gpu": 1
+  },
+  "C3": {
+   "score": 0.0254,
+   "order": 1,
+   "gpu": 1
+  },
+  "D3": {
+   "score": 0.0224,
+   "order": 1,
+   "gpu": 1
+  },
+  "E3": {
+   "score": 0.0038,
+   "order": 1,
+   "gpu": 1
+  },
+  "F3": {
+   "score": 0.0129,
+   "order": 1,
+   "gpu": 1
+  },
+  "G3": {
+   "score": 0.9033,
+   "order": 1,
+   "gpu": 1
+  },
+  "H3": {
+   "score": 0.2168,
+   "order": 1,
+   "gpu": 1
+  },
+  "I3": {
+   "score": 0.0353,
+   "order": 1,
+   "gpu": 1
+  },
+  "J3": {
+   "score": 0.2555,
+   "order": 1,
+   "gpu": 1
+  },
+  "K3": {
+   "score": 0.2077,
+   "order": 1,
+   "gpu": 1
+  },
+  "L3": {
+   "score": 0.0995,
+   "order": 1,
+   "gpu": 1
+  },
+  "M3": {
+   "score": 0.3861,
+   "order": 1,
+   "gpu": 1
+  },
+  "N3": {
+   "score": 0.0114,
+   "order": 1,
+   "gpu": 1
+  },
+  "O3": {
+   "score": 0.0113,
+   "order": 1,
+   "gpu": 1
+  },
+  "P3": {
+   "score": 0.2633,
+   "order": 1,
+   "gpu": 1
+  },
+  "A4": {
+   "score": 0.0004,
+   "order": 1,
+   "gpu": 1
+  },
+  "B4": {
+   "score": 0.0004,
+   "order": 1,
+   "gpu": 1
+  },
+  "C4": {
+   "score": 0.0007,
+   "order": 1,
+   "gpu": 1
+  },
+  "D4": {
+   "score": 0.0079,
+   "order": 1,
+   "gpu": 1
+  },
+  "E4": {
+   "score": 0.5265,
+   "order": 1,
+   "gpu": 1
+  },
+  "F4": {
+   "score": 0.7946,
+   "order": 1,
+   "gpu": 1
+  },
+  "G4": {
+   "score": 0.0361,
+   "order": 1,
+   "gpu": 1
+  },
+  "H4": {
+   "score": 0.011,
+   "order": 1,
+   "gpu": 1
+  },
+  "I4": {
+   "score": 0.0089,
+   "order": 1,
+   "gpu": 1
+  },
+  "J4": {
+   "score": 0.518,
+   "order": 1,
+   "gpu": 1
+  },
+  "K4": {
+   "score": 0.4032,
+   "order": 1,
+   "gpu": 1
+  },
+  "L4": {
+   "score": 0.0197,
+   "order": 1,
+   "gpu": 1
+  },
+  "M4": {
+   "score": 0.0127,
+   "order": 1,
+   "gpu": 1
+  },
+  "N4": {
+   "score": 0.0067,
+   "order": 1,
+   "gpu": 1
+  },
+  "O4": {
+   "score": 0.2721,
+   "order": 1,
+   "gpu": 1
+  },
+  "P4": {
+   "score": 0.0132,
+   "order": 1,
+   "gpu": 1
+  },
+  "A1": {
+   "score": 0.0195,
+   "order": 2,
+   "gpu": 2
+  },
+  "B1": {
+   "score": 0.0715,
+   "order": 2,
+   "gpu": 2
+  },
+  "C1": {
+   "score": 0.0622,
+   "order": 2,
+   "gpu": 2
+  },
+  "D1": {
+   "score": 0.097,
+   "order": 2,
+   "gpu": 2
+  },
+  "E1": {
+   "score": 0.1449,
+   "order": 2,
+   "gpu": 2
+  },
+  "F1": {
+   "score": 0.0253,
+   "order": 2,
+   "gpu": 2
+  },
+  "G1": {
+   "score": 0.2023,
+   "order": 2,
+   "gpu": 2
+  },
+  "H1": {
+   "score": 0.045,
+   "order": 2,
+   "gpu": 2
+  },
+  "I1": {
+   "score": 0.0151,
+   "order": 2,
+   "gpu": 2
+  },
+  "J1": {
+   "score": 0.5466,
+   "order": 2,
+   "gpu": 2
+  },
+  "K1": {
+   "score": 0.1052,
+   "order": 2,
+   "gpu": 2
+  },
+  "L1": {
+   "score": 0.0081,
+   "order": 2,
+   "gpu": 2
+  },
+  "M1": {
+   "score": 0.0113,
+   "order": 2,
+   "gpu": 2
+  },
+  "N1": {
+   "score": 0.0836,
+   "order": 2,
+   "gpu": 2
+  },
+  "O1": {
+   "score": 0.0335,
+   "order": 2,
+   "gpu": 2
+  },
+  "P1": {
+   "score": 0.0611,
+   "order": 2,
+   "gpu": 2
+  },
+  "A2": {
+   "score": 0.018,
+   "order": 2,
+   "gpu": 2
+  },
+  "B2": {
+   "score": 0.0082,
+   "order": 2,
+   "gpu": 2
+  },
+  "C2": {
+   "score": 0.0363,
+   "order": 2,
+   "gpu": 2
+  },
+  "D2": {
+   "score": 0.0162,
+   "order": 2,
+   "gpu": 2
+  },
+  "E2": {
+   "score": 0.0192,
+   "order": 2,
+   "gpu": 2
+  },
+  "F2": {
+   "score": 0.0114,
+   "order": 2,
+   "gpu": 2
+  },
+  "G2": {
+   "score": 0.0438,
+   "order": 2,
+   "gpu": 2
+  },
+  "H2": {
+   "score": 0.2023,
+   "order": 2,
+   "gpu": 2
+  },
+  "I2": {
+   "score": 0.0291,
+   "order": 2,
+   "gpu": 2
+  },
+  "J2": {
+   "score": 0.4114,
+   "order": 2,
+   "gpu": 2
+  },
+  "K2": {
+   "score": 0.0191,
+   "order": 2,
+   "gpu": 2
+  },
+  "L2": {
+   "score": 0.0107,
+   "order": 2,
+   "gpu": 2
+  },
+  "M2": {
+   "score": 0.017,
+   "order": 2,
+   "gpu": 2
+  },
+  "N2": {
+   "score": 0.017,
+   "order": 2,
+   "gpu": 2
+  },
+  "O2": {
+   "score": 0.0432,
+   "order": 2,
+   "gpu": 2
+  },
+  "P2": {
+   "score": 0.0253,
+   "order": 2,
+   "gpu": 2
+  },
+  "A15": {
+   "score": 0.0329,
+   "order": 3,
+   "gpu": 3
+  },
+  "B15": {
+   "score": 0.0181,
+   "order": 3,
+   "gpu": 3
+  },
+  "C15": {
+   "score": 0.0705,
+   "order": 3,
+   "gpu": 3
+  },
+  "D15": {
+   "score": 0.0152,
+   "order": 3,
+   "gpu": 3
+  },
+  "E15": {
+   "score": 0.041,
+   "order": 3,
+   "gpu": 3
+  },
+  "F15": {
+   "score": 0.0842,
+   "order": 3,
+   "gpu": 3
+  },
+  "G15": {
+   "score": 0.0209,
+   "order": 3,
+   "gpu": 3
+  },
+  "H15": {
+   "score": 0.8022,
+   "order": 3,
+   "gpu": 3
+  },
+  "I15": {
+   "score": 0.8585,
+   "order": 3,
+   "gpu": 3
+  },
+  "J15": {
+   "score": 0.9058,
+   "order": 3,
+   "gpu": 3
+  },
+  "K15": {
+   "score": 0.9214,
+   "order": 3,
+   "gpu": 3
+  },
+  "L15": {
+   "score": 0.6056,
+   "order": 3,
+   "gpu": 3
+  },
+  "M15": {
+   "score": 0.7333,
+   "order": 3,
+   "gpu": 3
+  },
+  "N15": {
+   "score": 0.9296,
+   "order": 3,
+   "gpu": 3
+  },
+  "O15": {
+   "score": 0.8668,
+   "order": 3,
+   "gpu": 3
+  },
+  "P15": {
+   "score": 0.9731,
+   "order": 3,
+   "gpu": 3
+  },
+  "A16": {
+   "score": 0.0378,
+   "order": 3,
+   "gpu": 3
+  },
+  "B16": {
+   "score": 0.0129,
+   "order": 3,
+   "gpu": 3
+  },
+  "C16": {
+   "score": 0.0185,
+   "order": 3,
+   "gpu": 3
+  },
+  "D16": {
+   "score": 0.001,
+   "order": 3,
+   "gpu": 3
+  },
+  "E16": {
+   "score": 0.0185,
+   "order": 3,
+   "gpu": 3
+  },
+  "F16": {
+   "score": 0.0255,
+   "order": 3,
+   "gpu": 3
+  },
+  "G16": {
+   "score": 0.0127,
+   "order": 3,
+   "gpu": 3
+  },
+  "H16": {
+   "score": 0.7031,
+   "order": 3,
+   "gpu": 3
+  },
+  "I16": {
+   "score": 0.8375,
+   "order": 3,
+   "gpu": 3
+  },
+  "J16": {
+   "score": 0.9953,
+   "order": 3,
+   "gpu": 3
+  },
+  "K16": {
+   "score": 0.0876,
+   "order": 3,
+   "gpu": 3
+  },
+  "L16": {
+   "score": 0.1803,
+   "order": 3,
+   "gpu": 3
+  },
+  "M16": {
+   "score": 0.3699,
+   "order": 3,
+   "gpu": 3
+  },
+  "N16": {
+   "score": 0.9927,
+   "order": 3,
+   "gpu": 3
+  },
+  "O16": {
+   "score": 0.9964,
+   "order": 3,
+   "gpu": 3
+  },
+  "P16": {
+   "score": 0.997,
+   "order": 3,
+   "gpu": 3
+  },
+  "A13": {
+   "score": 0.0825,
+   "order": 4,
+   "gpu": 0
+  },
+  "B13": {
+   "score": 0.0404,
+   "order": 4,
+   "gpu": 0
+  },
+  "C13": {
+   "score": 0.0185,
+   "order": 4,
+   "gpu": 0
+  },
+  "D13": {
+   "score": 0.0008,
+   "order": 4,
+   "gpu": 0
+  },
+  "E13": {
+   "score": 0.0886,
+   "order": 4,
+   "gpu": 0
+  },
+  "F13": {
+   "score": 0.1405,
+   "order": 4,
+   "gpu": 0
+  },
+  "G13": {
+   "score": 0.0117,
+   "order": 4,
+   "gpu": 0
+  },
+  "H13": {
+   "score": 0.0258,
+   "order": 4,
+   "gpu": 0
+  },
+  "I13": {
+   "score": 0.0145,
+   "order": 4,
+   "gpu": 0
+  },
+  "J13": {
+   "score": 0.021,
+   "order": 4,
+   "gpu": 0
+  },
+  "K13": {
+   "score": 0.0271,
+   "order": 4,
+   "gpu": 0
+  },
+  "L13": {
+   "score": 0.1029,
+   "order": 4,
+   "gpu": 0
+  },
+  "M13": {
+   "score": 0.7343,
+   "order": 4,
+   "gpu": 0
+  },
+  "N13": {
+   "score": 0.9509,
+   "order": 4,
+   "gpu": 0
+  },
+  "O13": {
+   "score": 0.7926,
+   "order": 4,
+   "gpu": 0
+  },
+  "P13": {
+   "score": 0.9227,
+   "order": 4,
+   "gpu": 0
+  },
+  "A14": {
+   "score": 0.0151,
+   "order": 4,
+   "gpu": 0
+  },
+  "B14": {
+   "score": 0.0195,
+   "order": 4,
+   "gpu": 0
+  },
+  "C14": {
+   "score": 0.016,
+   "order": 4,
+   "gpu": 0
+  },
+  "D14": {
+   "score": 0.0026,
+   "order": 4,
+   "gpu": 0
+  },
+  "E14": {
+   "score": 0.0422,
+   "order": 4,
+   "gpu": 0
+  },
+  "F14": {
+   "score": 0.0849,
+   "order": 4,
+   "gpu": 0
+  },
+  "G14": {
+   "score": 0.0143,
+   "order": 4,
+   "gpu": 0
+  },
+  "H14": {
+   "score": 0.1011,
+   "order": 4,
+   "gpu": 0
+  },
+  "I14": {
+   "score": 0.4552,
+   "order": 4,
+   "gpu": 0
+  },
+  "J14": {
+   "score": 0.4875,
+   "order": 4,
+   "gpu": 0
+  },
+  "K14": {
+   "score": 0.1448,
+   "order": 4,
+   "gpu": 0
+  },
+  "L14": {
+   "score": 0.5703,
+   "order": 4,
+   "gpu": 0
+  },
+  "M14": {
+   "score": 0.7815,
+   "order": 4,
+   "gpu": 0
+  },
+  "N14": {
+   "score": 0.923,
+   "order": 4,
+   "gpu": 0
+  },
+  "O14": {
+   "score": 0.9755,
+   "order": 4,
+   "gpu": 0
+  },
+  "P14": {
+   "score": 0.9442,
+   "order": 4,
+   "gpu": 0
+  },
+  "A7": {
+   "score": 0.0308,
+   "order": 5,
+   "gpu": 1
+  },
+  "B7": {
+   "score": 0.0363,
+   "order": 5,
+   "gpu": 1
+  },
+  "C7": {
+   "score": 0.0352,
+   "order": 5,
+   "gpu": 1
+  },
+  "D7": {
+   "score": 0.0189,
+   "order": 5,
+   "gpu": 1
+  },
+  "E7": {
+   "score": 0.0096,
+   "order": 5,
+   "gpu": 1
+  },
+  "F7": {
+   "score": 0.0242,
+   "order": 5,
+   "gpu": 1
+  },
+  "G7": {
+   "score": 0.0224,
+   "order": 5,
+   "gpu": 1
+  },
+  "H7": {
+   "score": 0.0393,
+   "order": 5,
+   "gpu": 1
+  },
+  "I7": {
+   "score": 0.0209,
+   "order": 5,
+   "gpu": 1
+  },
+  "J7": {
+   "score": 0.3947,
+   "order": 5,
+   "gpu": 1
+  },
+  "K7": {
+   "score": 0.6572,
+   "order": 5,
+   "gpu": 1
+  },
+  "L7": {
+   "score": 0.5879,
+   "order": 5,
+   "gpu": 1
+  },
+  "M7": {
+   "score": 0.0586,
+   "order": 5,
+   "gpu": 1
+  },
+  "N7": {
+   "score": 0.005,
+   "order": 5,
+   "gpu": 1
+  },
+  "O7": {
+   "score": 0.7946,
+   "order": 5,
+   "gpu": 1
+  },
+  "P7": {
+   "score": 0.1731,
+   "order": 5,
+   "gpu": 1
+  },
+  "A8": {
+   "score": 0.0315,
+   "order": 5,
+   "gpu": 1
+  },
+  "B8": {
+   "score": 0.0652,
+   "order": 5,
+   "gpu": 1
+  },
+  "C8": {
+   "score": 0.0611,
+   "order": 5,
+   "gpu": 1
+  },
+  "D8": {
+   "score": 0.0146,
+   "order": 5,
+   "gpu": 1
+  },
+  "E8": {
+   "score": 0.0134,
+   "order": 5,
+   "gpu": 1
+  },
+  "F8": {
+   "score": 0.0321,
+   "order": 5,
+   "gpu": 1
+  },
+  "G8": {
+   "score": 0.012,
+   "order": 5,
+   "gpu": 1
+  },
+  "H8": {
+   "score": 0.0763,
+   "order": 5,
+   "gpu": 1
+  },
+  "I8": {
+   "score": 0.5003,
+   "order": 5,
+   "gpu": 1
+  },
+  "J8": {
+   "score": 0.066,
+   "order": 5,
+   "gpu": 1
+  },
+  "K8": {
+   "score": 0.8966,
+   "order": 5,
+   "gpu": 1
+  },
+  "L8": {
+   "score": 0.9363,
+   "order": 5,
+   "gpu": 1
+  },
+  "M8": {
+   "score": 0.9037,
+   "order": 5,
+   "gpu": 1
+  },
+  "N8": {
+   "score": 0.9725,
+   "order": 5,
+   "gpu": 1
+  },
+  "O8": {
+   "score": 0.9165,
+   "order": 5,
+   "gpu": 1
+  },
+  "P8": {
+   "score": 0.4106,
+   "order": 5,
+   "gpu": 1
+  },
+  "A11": {
+   "score": 0.0035,
+   "order": 6,
+   "gpu": 3
+  },
+  "B11": {
+   "score": 0.0392,
+   "order": 6,
+   "gpu": 3
+  },
+  "C11": {
+   "score": 0.0519,
+   "order": 6,
+   "gpu": 3
+  },
+  "D11": {
+   "score": 0.0005,
+   "order": 6,
+   "gpu": 3
+  },
+  "E11": {
+   "score": 0.0354,
+   "order": 6,
+   "gpu": 3
+  },
+  "F11": {
+   "score": 0.0363,
+   "order": 6,
+   "gpu": 3
+  },
+  "G11": {
+   "score": 0.2423,
+   "order": 6,
+   "gpu": 3
+  },
+  "H11": {
+   "score": 0.813,
+   "order": 6,
+   "gpu": 3
+  },
+  "I11": {
+   "score": 0.4212,
+   "order": 6,
+   "gpu": 3
+  },
+  "J11": {
+   "score": 0.3939,
+   "order": 6,
+   "gpu": 3
+  },
+  "K11": {
+   "score": 0.1099,
+   "order": 6,
+   "gpu": 3
+  },
+  "L11": {
+   "score": 0.6825,
+   "order": 6,
+   "gpu": 3
+  },
+  "M11": {
+   "score": 0.5434,
+   "order": 6,
+   "gpu": 3
+  },
+  "N11": {
+   "score": 0.2562,
+   "order": 6,
+   "gpu": 3
+  },
+  "O11": {
+   "score": 0.5958,
+   "order": 6,
+   "gpu": 3
+  },
+  "P11": {
+   "score": 0.6092,
+   "order": 6,
+   "gpu": 3
+  },
+  "A12": {
+   "score": 0.0273,
+   "order": 6,
+   "gpu": 3
+  },
+  "B12": {
+   "score": 0.0365,
+   "order": 6,
+   "gpu": 3
+  },
+  "C12": {
+   "score": 0.0182,
+   "order": 6,
+   "gpu": 3
+  },
+  "D12": {
+   "score": 0.0002,
+   "order": 6,
+   "gpu": 3
+  },
+  "E12": {
+   "score": 0.0295,
+   "order": 6,
+   "gpu": 3
+  },
+  "F12": {
+   "score": 0.0592,
+   "order": 6,
+   "gpu": 3
+  },
+  "G12": {
+   "score": 0.1635,
+   "order": 6,
+   "gpu": 3
+  },
+  "H12": {
+   "score": 0.6167,
+   "order": 6,
+   "gpu": 3
+  },
+  "I12": {
+   "score": 0.2228,
+   "order": 6,
+   "gpu": 3
+  },
+  "J12": {
+   "score": 0.3793,
+   "order": 6,
+   "gpu": 3
+  },
+  "K12": {
+   "score": 0.6269,
+   "order": 6,
+   "gpu": 3
+  },
+  "L12": {
+   "score": 0.0044,
+   "order": 6,
+   "gpu": 3
+  },
+  "M12": {
+   "score": 0.3966,
+   "order": 6,
+   "gpu": 3
+  },
+  "N12": {
+   "score": 0.2526,
+   "order": 6,
+   "gpu": 3
+  },
+  "O12": {
+   "score": 0.0933,
+   "order": 6,
+   "gpu": 3
+  },
+  "P12": {
+   "score": 0.8915,
+   "order": 6,
+   "gpu": 3
+  },
+  "A5": {
+   "score": 0.0158,
+   "order": 7,
+   "gpu": 2
+  },
+  "B5": {
+   "score": 0.0035,
+   "order": 7,
+   "gpu": 2
+  },
+  "C5": {
+   "score": 0.0032,
+   "order": 7,
+   "gpu": 2
+  },
+  "D5": {
+   "score": 0.0056,
+   "order": 7,
+   "gpu": 2
+  },
+  "E5": {
+   "score": 0.107,
+   "order": 7,
+   "gpu": 2
+  },
+  "F5": {
+   "score": 0.1717,
+   "order": 7,
+   "gpu": 2
+  },
+  "G5": {
+   "score": 0.0758,
+   "order": 7,
+   "gpu": 2
+  },
+  "H5": {
+   "score": 0.214,
+   "order": 7,
+   "gpu": 2
+  },
+  "I5": {
+   "score": 0.1813,
+   "order": 7,
+   "gpu": 2
+  },
+  "J5": {
+   "score": 0.0689,
+   "order": 7,
+   "gpu": 2
+  },
+  "K5": {
+   "score": 0.8658,
+   "order": 7,
+   "gpu": 2
+  },
+  "L5": {
+   "score": 0.759,
+   "order": 7,
+   "gpu": 2
+  },
+  "M5": {
+   "score": 0.0011,
+   "order": 7,
+   "gpu": 2
+  },
+  "N5": {
+   "score": 0.0209,
+   "order": 7,
+   "gpu": 2
+  },
+  "O5": {
+   "score": 0.5152,
+   "order": 7,
+   "gpu": 2
+  },
+  "P5": {
+   "score": 0.6342,
+   "order": 7,
+   "gpu": 2
+  },
+  "A6": {
+   "score": 0.0132,
+   "order": 7,
+   "gpu": 2
+  },
+  "B6": {
+   "score": 0.0176,
+   "order": 7,
+   "gpu": 2
+  },
+  "C6": {
+   "score": 0.0223,
+   "order": 7,
+   "gpu": 2
+  },
+  "D6": {
+   "score": 0.003,
+   "order": 7,
+   "gpu": 2
+  },
+  "E6": {
+   "score": 0.0037,
+   "order": 7,
+   "gpu": 2
+  },
+  "F6": {
+   "score": 0.0726,
+   "order": 7,
+   "gpu": 2
+  },
+  "G6": {
+   "score": 0.0553,
+   "order": 7,
+   "gpu": 2
+  },
+  "H6": {
+   "score": 0.0563,
+   "order": 7,
+   "gpu": 2
+  },
+  "I6": {
+   "score": 0.0918,
+   "order": 7,
+   "gpu": 2
+  },
+  "J6": {
+   "score": 0.3137,
+   "order": 7,
+   "gpu": 2
+  },
+  "K6": {
+   "score": 0.9771,
+   "order": 7,
+   "gpu": 2
+  },
+  "L6": {
+   "score": 0.9573,
+   "order": 7,
+   "gpu": 2
+  },
+  "M6": {
+   "score": 0.5187,
+   "order": 7,
+   "gpu": 2
+  },
+  "N6": {
+   "score": 0.117,
+   "order": 7,
+   "gpu": 2
+  },
+  "O6": {
+   "score": 0.9587,
+   "order": 7,
+   "gpu": 2
+  },
+  "P6": {
+   "score": 0.956,
+   "order": 7,
+   "gpu": 2
+  }
+ },
+ "inspected": [
+  "P16",
+  "J16",
+  "M6",
+  "P6"
+ ],
+ "assessment": {
+  "summary": "I found one strong candidate for a destroyed house: the canal-front home in P6, which looks collapsed with lumber and rubble spread across the lot. J16 and P16 show light scattered debris, mostly white strips that may be pool-cage screen or aluminium, around houses whose roofs look intact; check those after P6.",
+  "zones": [
+   {
+    "sector": "P6",
+    "finding": "Candidate destroyed canal-front house with spread debris",
+    "evidence": "Light-coloured slab and walls covered in rubble and broken lumber, with debris spread across the lot. The houses on either side look intact.",
+    "action": "Confirm whether the house collapsed or was demolished, and check for anyone trapped or hurt.",
+    "confidence": "high"
+   },
+   {
+    "sector": "J16",
+    "finding": "Scattered debris, possibly pool-cage screen, near occupied homes",
+    "evidence": "Many white strips across the lawns and road near a house with a screened pool enclosure. The roofs look intact.",
+    "action": "Check the pool enclosures and lanais for damage.",
+    "confidence": "low"
+   },
+   {
+    "sector": "P16",
+    "finding": "Light scattered debris; roof appears intact",
+    "evidence": "White strips spread over the empty lots next to a house with a grey roof that looks undamaged.",
+    "action": "Low-priority check of the house's exterior.",
+    "confidence": "low"
+   }
+  ],
+  "dismissed": [
+   {
+    "sector": "M6",
+    "reason": "This looks like a house being built: block shell and a footing outline on an otherwise empty lot, with no wider debris field."
+   }
+  ]
+ }
+}

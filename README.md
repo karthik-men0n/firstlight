@@ -87,6 +87,8 @@ npm run build && npm run start
 - **Method & safeguards:** what is live versus what it cannot tell you, CLIP limitations, runtime, cost and human-review limits.
 - **Benchmark:** measured sequential versus parallel screening and cold-start time.
 
+**Story:** <http://localhost:3000/story> is a scrolling Situation, Task, Action, Result presentation. It replays one recorded run (`src/data/story-run.json`), so it makes no Modal or Claude calls. Its "before" pictures are USDA NAIP images from December 2021, read from [NOAA Digital Coast](https://coastalimagery.blob.core.windows.net/digitalcoast/FL_NAIP_2021_9572/index.html). The Fort Myers Beach "after" picture is NOAA flight `20220930b`. The agent itself does not see any "before" pictures.
+
 See [`docs/DEMO.md`](docs/DEMO.md) for a two-minute recording script and accuracy guardrails.
 
 ## Limits — please keep these visible
