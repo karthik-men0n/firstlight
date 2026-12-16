@@ -1,0 +1,58 @@
+[
+  {
+    "file": "/samples/site-1.jpg",
+    "name": "Site 1",
+    "latitude": 26.56,
+    "longitude": -81.9,
+    "flight": "20220930b"
+  },
+  {
+    "file": "/samples/site-2.jpg",
+    "name": "Site 2",
+    "latitude": 26.459,
+    "longitude": -81.948,
+    "flight": "20220930b"
+  },
+  {
+    "file": "/samples/site-3.jpg",
+    "name": "Site 3",
+    "latitude": 26.56,
+    "longitude": -81.99,
+    "flight": "20220930b"
+  },
+  {
+    "file": "/samples/site-4.jpg",
+    "name": "Site 4",
+    "latitude": 26.515,
+    "longitude": -81.95,
+    "flight": "20220929a"
+  },
+  {
+    "file": "/samples/site-5.jpg",
+    "name": "Site 5",
+    "latitude": 26.453,
+    "longitude": -81.9555,
+    "flight": "20220930b"
+  },
+  {
+    "file": "/samples/site-6.jpg",
+    "name": "Site 6",
+    "latitude": 26.44,
+    "longitude": -82.08,
+    "flight": "20220930a"
+  },
+  {
+    "file": "/samples/site-7.jpg",
+    "name": "Site 7",
+    "latitude": 26.4985,
+    "longitude": -82.08,
+    "flight": "20220930b"
+  },
+  {
+    "file": "/samples/site-8.jpg",
+    "name": "Site 8",
+    "latitude": 26.451,
+    "longitude": -82.023,
+    "flight": "20220929a"
+  }
+]

@@ -37,6 +37,7 @@ sequenceDiagram
 | Agent loop and tools | Next.js server | `src/lib/live/agent.ts` |
 | Streaming API route | Next.js server | `src/app/api/investigate/route.ts` |
 | Live interface | Browser | `src/components/live/` |
+| Multi-image triage | Browser + Next.js + Modal | `src/components/batch/`, `src/lib/batch/`, `src/app/api/batch/` |
 | NOAA tile fetch + overview assets | Python / Pillow | `scripts/prepare_live_scene.py` |
 
 The worker has no public URL. The server finds the deployed class by name using your Modal credentials. Container IDs, GPU names, cold-start status and inference timings shown on the page are read inside the Modal containers. The map only shows containers that actually returned work.
@@ -87,6 +88,8 @@ npm run build && npm run start
 - **Method & safeguards:** what is live versus what it cannot tell you, CLIP limitations, runtime, cost and human-review limits.
 - **Benchmark:** measured sequential versus parallel screening and cold-start time.
 
+**Several images at once:** <http://localhost:3000/batch> takes 2 to 8 images. Claude looks at all of them and chooses what to search for, Modal runs one GPU job per image in parallel (`Screener.screen_image`), and Claude ranks which to open first. Claude also points to one 8 × 8 sector in each source image. The overview shows the affected areas with red (**open first**) and yellow (**check next**) priorities; scrolling to the next section shows enlarged source-image crops around those sectors, with no generated pixels. The timeline uses timestamps recorded inside the containers. In measured runs on 16 Dec 2026, eight images took 1.8 s on four warm T4s for 6.0 s of work, and about 18–19 s end to end including Claude. The eight sample images are NOAA post-storm pictures from 29 and 30 September 2022; their coordinates are in `src/data/samples.json`.
+
 **Story:** <http://localhost:3000/story> is a scrolling Situation, Task, Action, Result presentation. It replays one recorded run (`src/data/story-run.json`), so it makes no Modal or Claude calls. The story is split into **15 snap-aligned beats** (one viewport per narration step) with no navigation bar: scroll, use one mouse-wheel/trackpad gesture per beat, or press `Space` / `↓` / `→` / `PageDown` (`↑` / `←` / `PageUp` to go back, `Home` / `End` for the ends). A thin line at the top shows reading progress. Animations run when a beat becomes active, so counters and GPU bars never freeze halfway. Pointer-dragging a before/after slider returns focus to the story, so the next `Space`, `PageDown` or arrow key continues the story; a keyboard-focused slider keeps `←` / `→` for adjusting the comparison, and `Escape` releases it. Its "before" pictures are USDA NAIP images from December 2021, read from [NOAA Digital Coast](https://coastalimagery.blob.core.windows.net/digitalcoast/FL_NAIP_2021_9572/index.html). The Fort Myers Beach "after" picture is NOAA flight `20220930b`. The agent itself does not see any "before" pictures.
 
 See [`docs/DEMO.md`](docs/DEMO.md) for a two-minute recording script and accuracy guardrails.
@@ -107,5 +110,6 @@ See [`docs/DEMO.md`](docs/DEMO.md) for a two-minute recording script and accurac
 - Archive: <https://stormscdn.ngs.noaa.gov/downloads/20220929a_RGB.tar> (only the tile's byte range is fetched).
 - Coordinates and pixel size are read from the GeoTIFF's own tags: 26.7187° N, 82.0687° W; ≈0.30 m/pixel; ≈88 m sectors.
 - `scripts/prepare_live_scene.py` creates `public/imagery/scene-overview.jpg` and the sector-labelled `scene-grid.jpg` that Claude sees. No generative imagery or inpainting is used.
+- The eight batch samples in `public/samples/` are NOAA NGS post-storm aerial pictures from flights `20220929a`, `20220930a` and `20220930b`; their coordinates are listed in `src/data/samples.json`. Their close-ups are cropped from the uploaded source pixels by the browser.
 - NOAA-produced U.S. federal imagery is generally public domain in the US, subject to attribution and any third-party terms; verify before reuse.
 - Landing page: <https://oceanservice.noaa.gov/news/sep22/ngs-storm-imagery-ian.html> · Viewer: <https://storms.ngs.noaa.gov/storms/ian/index.html>

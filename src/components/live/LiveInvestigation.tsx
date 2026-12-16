@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronRight, Gauge } from "lucide-react";
+import { BookOpen, ChevronRight, Gauge, Images } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { LiveAssessment } from "@/components/live/LiveAssessment";
 import { LiveInfoModal, type ModalKind } from "@/components/live/LiveInfoModal";
@@ -178,8 +178,18 @@ export function LiveInvestigation({ benchmark }: LiveInvestigationProps) {
             <span className="live-dot" aria-hidden="true" />
             {pill.label}
           </span>
-          <Link className="topbar-button" href="/story" style={{ textDecoration: "none" }}>
-            Story
+          <Link
+            aria-label="Several images at once"
+            className="topbar-button"
+            href="/batch"
+            style={{ textDecoration: "none" }}
+          >
+            <Images aria-hidden="true" size={13} />
+            <span>Several images</span>
+          </Link>
+          <Link aria-label="Story" className="topbar-button" href="/story" style={{ textDecoration: "none" }}>
+            <BookOpen aria-hidden="true" size={13} />
+            <span>Story</span>
           </Link>
           <button
             className="topbar-button"

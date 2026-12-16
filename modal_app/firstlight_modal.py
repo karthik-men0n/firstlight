@@ -87,9 +87,57 @@ class Screener:
 
         Labels come from the agent, so it decides what to look for in each call.
         """
-        torch = self.torch
         crops = [self.scene.crop(tuple(int(v) for v in box)) for box in boxes]
+        results, inference_ms = self._score(crops, concern, benign)
 
+        first_crop = self._jpeg(crops[0], 768) if return_first_crop else None
+        return {"results": results, "crop": first_crop, "worker": self._worker(inference_ms)}
+
+    @modal.method()
+    def screen_image(self, data: bytes, concern: list, benign: list, grid: int = 8, keep: int = 2) -> dict:
+        """Score one whole uploaded JPEG as a grid x grid set of sectors.
+
+        One call per image, so several images run on several GPUs at once.
+        Returns every sector's score and the highest-scoring `keep` crops.
+        """
+        from PIL import Image
+
+        started_at = time.time()
+        picture = Image.open(io.BytesIO(data), formats=["JPEG"])
+        width, height = picture.size
+        if width * height > 20_000_000 or min(width, height) < grid * 8:
+            raise ValueError("Image must be at most 20 megapixels and at least 64 pixels wide and high.")
+        picture = picture.convert("RGB")
+        crops = [
+            picture.crop(
+                (
+                    width * col // grid,
+                    height * row // grid,
+                    width * (col + 1) // grid,
+                    height * (row + 1) // grid,
+                )
+            )
+            for row in range(grid)
+            for col in range(grid)
+        ]
+        results, inference_ms = self._score(crops, concern, benign)
+        ranked = sorted(range(len(results)), key=lambda i: results[i]["score"], reverse=True)
+        return {
+            "results": results,
+            "crops": [{"index": i, "jpeg": self._jpeg(crops[i], 384)} for i in ranked[:keep]],
+            "worker": self._worker(inference_ms),
+            # Container clock, so the page can show which images overlapped.
+            "startedAt": round(started_at * 1000),
+            "finishedAt": round(time.time() * 1000),
+        }
+
+    def _jpeg(self, picture, size: int) -> bytes:
+        buffer = io.BytesIO()
+        picture.resize((size, size)).save(buffer, "JPEG", quality=88)
+        return buffer.getvalue()
+
+    def _score(self, crops: list, concern: list, benign: list) -> tuple[list, int]:
+        torch = self.torch
         started = time.perf_counter()
         labels = [f"an aerial photo of {text}" for text in [*concern, *benign]]
         inputs = self.processor(
@@ -111,25 +159,18 @@ class Screener:
                 }
             )
 
-        first_crop = None
-        if return_first_crop:
-            buffer = io.BytesIO()
-            crops[0].resize((768, 768)).save(buffer, "JPEG", quality=88)
-            first_crop = buffer.getvalue()
-
         self.batches_served += 1
+        return results, inference_ms
+
+    def _worker(self, inference_ms: int) -> dict:
+        # Read inside the container, so the UI can show where the work ran.
         return {
-            "results": results,
-            "crop": first_crop,
-            # Read inside the container, so the UI can show where the work ran.
-            "worker": {
-                "containerId": os.environ.get("MODAL_TASK_ID", "unknown"),
-                "region": os.environ.get("MODAL_REGION", "unknown"),
-                "gpu": self.gpu_name,
-                "inferenceMs": inference_ms,
-                "modelLoadMs": self.load_ms,
-                "coldStart": self.batches_served == 1,
-            },
+            "containerId": os.environ.get("MODAL_TASK_ID", "unknown"),
+            "region": os.environ.get("MODAL_REGION", "unknown"),
+            "gpu": self.gpu_name,
+            "inferenceMs": inference_ms,
+            "modelLoadMs": self.load_ms,
+            "coldStart": self.batches_served == 1,
         }
 
 

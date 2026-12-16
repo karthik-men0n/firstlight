@@ -23,10 +23,34 @@ export type ScreenFn = (
  * (~/.modal.toml) or MODAL_TOKEN_ID / MODAL_TOKEN_SECRET. Each call becomes one
  * Modal input; concurrent calls are spread across GPU containers.
  */
-export async function connectModal(): Promise<ScreenFn> {
+async function connectWorker() {
   const client = new ModalClient();
   const cls = await client.cls.fromName(MODAL_APP, MODAL_CLASS);
-  const screen = (await cls.instance()).method("screen");
+  return cls.instance();
+}
+
+export async function connectModal(): Promise<ScreenFn> {
+  const screen = (await connectWorker()).method("screen");
   return (boxes, concern, benign, returnFirstCrop = false) =>
     screen.remote([boxes, concern, benign, returnFirstCrop]);
+}
+
+export interface ImageResult {
+  results: TileScore[];
+  crops: { index: number; jpeg: Uint8Array }[];
+  worker: WorkerInfo;
+  startedAt: number;
+  finishedAt: number;
+}
+
+export type ScreenImageFn = (jpeg: Uint8Array, concern: string[], benign: string[]) => Promise<ImageResult>;
+
+/** One call per image; Modal spreads concurrent calls across the GPU containers. */
+export async function connectModalImages(): Promise<ScreenImageFn> {
+  const screenImage = (await connectWorker()).method("screen_image");
+  return async (jpeg, concern, benign) => {
+    const output = await screenImage.remote([jpeg, concern, benign]);
+    // Millisecond timestamps are too big for 32 bits, so the SDK returns BigInts.
+    return { ...output, startedAt: Number(output.startedAt), finishedAt: Number(output.finishedAt) };
+  };
 }

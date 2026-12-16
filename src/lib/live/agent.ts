@@ -4,7 +4,7 @@ import type { Assessment, LiveEvent, SectorScore } from "./events";
 import { SECTOR_IDS, sectorBox, subBoxes, type Box } from "./grid";
 import type { ScreenFn } from "./modal";
 
-const MODEL = "claude-opus-5-5";
+export const MODEL = "claude-opus-5-5";
 const BATCH = 32;
 const MAX_TURNS = 8;
 const MAX_INSPECTIONS = 4;
@@ -13,20 +13,20 @@ type BetaMessage = Anthropic.Beta.BetaMessage;
 type Params = Anthropic.Beta.Messages.MessageCreateParamsNonStreaming;
 export type CreateMessage = (params: Params) => Promise<BetaMessage>;
 
-const strings = (description: string) => ({
+export const strings = (description: string) => ({
   type: "array" as const,
   items: { type: "string" as const },
   description,
 });
-const object = (properties: Record<string, unknown>) => ({
+export const object = (properties: Record<string, unknown>) => ({
   type: "object" as const,
   properties,
   required: Object.keys(properties),
   additionalProperties: false,
 });
-const text = (description: string) => ({ type: "string" as const, description });
+export const text = (description: string) => ({ type: "string" as const, description });
 
-const LABELS = {
+export const LABELS = {
   concern_labels: strings(
     "2-5 short noun phrases for possible damage, each completing 'an aerial photo of ...'",
   ),
@@ -85,14 +85,14 @@ Work in this order: screen the whole scene, inspect the sectors where the screen
 
 The screening model is weak at telling damage from construction. Bare slabs, trenches and block walls on a tidy lot usually mean a house being built, not one destroyed. Trust the full-resolution crop over the score. Lowering your concern after a closer look is a good result, and so is reporting fewer than three zones. There is no pre-storm image, so phrase findings as candidates.`;
 
-class InputError extends Error {}
+export class InputError extends Error {}
 
 interface Labels {
   concern: string[];
   benign: string[];
 }
 
-function readLabels(input: Record<string, unknown>): Labels {
+export function readLabels(input: Record<string, unknown>): Labels {
   const clean = (value: unknown, max: number) =>
     (Array.isArray(value) ? value : [])
       .map((item) => String(item).trim().slice(0, 80))
