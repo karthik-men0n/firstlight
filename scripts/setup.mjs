@@ -69,9 +69,7 @@ if (!existsSync(bin("modal"))) {
 }
 if (!existsSync(path.join(root, "scripts", ".cache", "20220929aC0820430w264330n.tif"))) {
   console.log("Fetching the NOAA image (8.4 MB)...");
-  for (const script of ["prepare_imagery.py", "prepare_live_scene.py"]) {
-    if (run(bin("python"), [path.join("scripts", script)]).status !== 0) fail("Could not prepare the image.");
-  }
+  if (run(bin("python"), [path.join("scripts", "prepare_live_scene.py")]).status !== 0) fail("Could not prepare the image.");
 }
 
 // 2. Both keys

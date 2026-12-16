@@ -1,0 +1,10 @@
+{
+  "measuredAt": "2026-12-16T13:14:48Z",
+  "gpu": "T4",
+  "tiles": 256,
+  "runs": 5,
+  "firstRunMs": 11809,
+  "sequentialMs": 6060,
+  "parallelMs": 1597,
+  "containersUsed": 4
+}

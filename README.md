@@ -1,6 +1,10 @@
 # FIRSTLIGHT
 
-An agent that decides where human reviewers should look first in aerial imagery taken after a hurricane. Built for the Modal general track of the UK AI Agents Lab Pre-Christmas Hack.
+**An AI agent that decides where people should look first after a hurricane.**
+
+FIRSTLIGHT screens every sector of a post-hurricane aerial image on Modal GPUs, then lets Claude investigate its own uncertainty: it requests full-resolution reinspection of the sectors it doubts, can rule candidates out, and returns up to three zones for human review. Built for the Modal general track of the UK AI Agents Lab Pre-Christmas Hack.
+
+![FIRSTLIGHT live interface](docs/screenshot.png)
 
 ## What the agent decides, what runs on Modal, what comes back
 
@@ -10,30 +14,48 @@ sequenceDiagram
     participant N as Next.js server
     participant C as Claude
     participant M as Modal (T4 GPUs)
-    B->>N: Start investigation
-    N->>C: Overview image and tools
+    B->>N: Start live investigation
+    N->>C: NOAA overview with sector labels + tools
     C->>N: screen_scene(what to look for)
     par 8 batches of 32 sectors
         N->>M: Screener.screen(...)
         M-->>N: Scores, container ID, GPU timing
     end
     N->>C: Top 20 sectors
-    C->>N: inspect_sectors(the ones it doubts)
-    N->>M: Full-resolution crop and 16 sub-tiles each
+    C->>N: inspect_sectors(the sectors it doubts)
+    N->>M: Full-resolution crop + 16 sub-tiles each
     M-->>N: Crops and scores
     N->>C: Crops
-    C->>N: submit_assessment (0-3 zones, plus sectors ruled out)
-    N-->>B: Every step, streamed live
+    C->>N: submit_assessment(0–3 zones + ruled out)
+    N-->>B: Every event streamed live (NDJSON)
 ```
 
 | Part | Where | File |
 |---|---|---|
-| GPU worker (CLIP ViT-L/14, up to 4 T4 containers) | Modal | `modal_app/firstlight_modal.py` |
-| Connection to Modal (official JavaScript SDK) | Next.js server | `src/lib/live/modal.ts` |
+| GPU worker: CLIP ViT-L/14 fp16, up to 4 T4 containers | Modal | `modal_app/firstlight_modal.py` |
+| Connection to Modal using the official JavaScript SDK | Next.js server | `src/lib/live/modal.ts` |
 | Agent loop and tools | Next.js server | `src/lib/live/agent.ts` |
-| Live page | Browser | `src/components/live/LiveInvestigation.tsx` |
+| Streaming API route | Next.js server | `src/app/api/investigate/route.ts` |
+| Live interface | Browser | `src/components/live/` |
+| NOAA tile fetch + overview assets | Python / Pillow | `scripts/prepare_live_scene.py` |
 
-The worker has no public URL. The server finds the deployed class by name using your Modal credentials. The container IDs and timings on the page are read inside the Modal containers.
+The worker has no public URL. The server finds the deployed class by name using your Modal credentials. Container IDs, GPU names, cold-start status and inference timings shown on the page are read inside the Modal containers. The map only shows containers that actually returned work.
+
+## Measured results (16 Dec 2026)
+
+The benchmark is in [`src/data/benchmark.json`](src/data/benchmark.json) and is also shown in the app under **Benchmark**. It uses the same CLIP ViT-L/14 fp16 model, labels and 256 inputs in both arms, one warm-up fan-out, then five warm runs on T4 GPUs:
+
+| Metric | Measured |
+|---|---:|
+| Sequential screening (one batch at a time, warm) | **6.06 s** |
+| Parallel screening (8 batches fanned out, warm) | **1.60 s** |
+| Measured warm speed-up | **3.8×** |
+| GPU containers that did work in the parallel arm | **4** |
+| Cold first fan-out (container start + model load + screening) | **11.81 s** |
+
+End-to-end live runs measured in the browser took **19.2 s, 21.3 s and 23.5 s** across four GPU containers, including Claude planning, screening, four full-resolution reinspections and writing the assessment. An earlier run took 33.1 s with one container before per-container input concurrency was limited. **The end-to-end path misses the original ten-second target; the benchmark above measures GPU screening only.**
+
+The worker uses `@modal.concurrent(max_inputs=1, target_inputs=1)` so each container handles one batch at a time, and keeps four T4 containers warm. At Modal's published example rate of $0.00015 per T4 GPU-second, the warm pool is about **$2.16/hour** of GPU time. Set `MIN_CONTAINERS = 0` and redeploy when finished.
 
 ## Run it
 
@@ -41,25 +63,47 @@ Needs Python 3.11+, Node 22+, a [Modal token](https://modal.com/settings/tokens)
 
 ```bash
 npm install
-npm run setup   # asks for both keys, checks them, deploys the GPU worker
+npm run setup   # asks for both keys, checks them, fetches the NOAA tile, deploys the worker
 npm run dev     # http://localhost:3000
 ```
 
-Setup saves the keys to `.env.local`, which git ignores. Run it again to change a key or redeploy.
+`npm run setup` saves keys to `.env.local` (gitignored). Run it again to change a key or redeploy. The dev server listens only on `127.0.0.1`; add authentication and a spend cap before exposing it publicly.
 
-The smoke test and the benchmark use Modal's own login, so run `modal setup` once first (the tool is in `.venv/Scripts` on Windows, `.venv/bin` elsewhere). The benchmark compares one batch at a time with all batches in parallel and writes `src/data/benchmark.json`.
+Useful commands:
 
 ```bash
-modal run modal_app/firstlight_modal.py::main
-modal run modal_app/firstlight_modal.py::benchmark
+npm run benchmark   # warm sequential vs parallel Modal benchmark -> src/data/benchmark.json
+npm run check       # typecheck + unit tests + production build
+npm run build && npm run start
 ```
 
-Each run spends Modal and Anthropic credit. The dev server only listens on this machine; add a login before hosting it publicly.
+`npm run benchmark` uses the Modal credentials already saved in `.env.local`. It creates an ephemeral Modal app, runs the benchmark, and writes the report. Stop the deployed app first if your workspace GPU quota is tight; the deployed four-container pool and the benchmark pool together ask for eight T4s.
 
-## Limits
+## What the interface shows
 
-- CLIP scores rank sectors for a closer look. They are not damage probabilities and have not been validated against ground truth.
-- There is no pre-storm image, so every finding is a candidate that needs human verification.
-- The scene is one NOAA tile from 29 September 2022 in Lee County, Florida.
+- **Mission brief:** Cape Coral, Florida; NOAA NGS Hurricane Ian aerial assessment imagery captured 29 Sep 2022; 16 × 16 grid; ~0.3 m source pixels; ~88 m sectors.
+- **Live run:** the real timer, Claude's actual decisions and tool inputs, progressive sector scores as Modal batches return, inspected-sector outlines, final review-zone badges, full-resolution crops, and observed container activity.
+- **Assessment:** Claude's summary, 0–3 candidate zones with evidence, a concrete check and confidence, plus sectors it ruled out after closer inspection.
+- **Method & safeguards:** what is live versus what it cannot tell you, CLIP limitations, runtime, cost and human-review limits.
+- **Benchmark:** measured sequential versus parallel screening and cold-start time.
 
-Imagery: NOAA National Geodetic Survey.
+See [`docs/DEMO.md`](docs/DEMO.md) for a two-minute recording script and accuracy guardrails.
+
+## Limits — please keep these visible
+
+- CLIP scores **rank sectors for a closer look**. They are not damage probabilities and have not been validated against ground truth.
+- There is no pre-storm image, so every finding is a candidate that needs human verification. Construction sites, bare slabs and storm damage can look alike from above.
+- The demo covers **one 4,707 px NOAA tile** in Cape Coral, Lee County, Florida — not a whole disaster or a live event.
+- The agent may return fewer than three zones, or none, when the evidence is thin. Lowering concern after a closer look is treated as a good result.
+- The benchmark excludes Claude planning, image upload, reinspection crops and browser streaming. Cold starts are reported separately because they dominate short jobs.
+- Four warm T4 containers cost roughly $2.16/hour at the example rate. Each live run also spends Anthropic credit. The local server allows one run at a time.
+- Emergency professionals remain responsible for tasking and deployment decisions.
+
+## Imagery and provenance
+
+- Source: NOAA National Geodetic Survey, Hurricane Ian aerial assessment imagery, flight `20220929a`, tile `20220929aC0820430w264330n.tif` (4,707 × 4,707 RGB GeoTIFF, sha256 `3e48a16e…16c2b`).
+- Archive: <https://stormscdn.ngs.noaa.gov/downloads/20220929a_RGB.tar> (only the tile's byte range is fetched).
+- Coordinates and pixel size are read from the GeoTIFF's own tags: 26.7187° N, 82.0687° W; ≈0.30 m/pixel; ≈88 m sectors.
+- `scripts/prepare_live_scene.py` creates `public/imagery/scene-overview.jpg` and the sector-labelled `scene-grid.jpg` that Claude sees. No generative imagery or inpainting is used.
+- NOAA-produced U.S. federal imagery is generally public domain in the US, subject to attribution and any third-party terms; verify before reuse.
+- Landing page: <https://oceanservice.noaa.gov/news/sep22/ngs-storm-imagery-ian.html> · Viewer: <https://storms.ngs.noaa.gov/storms/ian/index.html>

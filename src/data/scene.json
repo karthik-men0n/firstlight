@@ -5,7 +5,8 @@
   "longitude": -82.0687,
   "metresPerPixel": 0.3,
   "sectorMetres": 88,
-  "location": "Lee County, Florida",
+  "location": "Cape Coral, Florida",
+  "region": "Lee County \u00b7 Gulf Coast",
   "captured": "29 Sep 2022",
   "credit": "NOAA National Geodetic Survey"
 }

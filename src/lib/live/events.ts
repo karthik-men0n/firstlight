@@ -31,6 +31,18 @@ export interface Assessment {
   dismissed: { sector: string; reason: string }[];
 }
 
+/** Written by `modal run modal_app/firstlight_modal.py::benchmark`. */
+export interface BenchmarkReport {
+  measuredAt: string;
+  gpu: string;
+  tiles: number;
+  runs: number;
+  firstRunMs: number;
+  sequentialMs: number;
+  parallelMs: number;
+  containersUsed: number;
+}
+
 /** One line of the NDJSON stream from POST /api/investigate. */
 export type LiveEvent =
   | { type: "connected"; app: string; cls: string }

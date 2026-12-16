@@ -26,6 +26,10 @@ APP_NAME = "firstlight"
 MODEL_ID = "openai/clip-vit-large-patch14"
 GPU = "T4"
 MAX_CONTAINERS = 4
+# Keep four T4 containers warm for demos and benchmarks. At Modal's published
+# example rate of $0.00015 per T4 GPU-second this is about $2.16/hour of GPU
+# time. Set MIN_CONTAINERS = 0 (and redeploy) when the demo is over.
+MIN_CONTAINERS = 4
 SCENE_PATH = "/root/scene.tif"
 LOCAL_SCENE = (
     Path(__file__).resolve().parent.parent
@@ -51,7 +55,14 @@ image = (
 app = modal.App(APP_NAME, image=image)
 
 
-@app.cls(gpu=GPU, max_containers=MAX_CONTAINERS, scaledown_window=300, timeout=300)
+@app.cls(
+    gpu=GPU,
+    min_containers=MIN_CONTAINERS,
+    max_containers=MAX_CONTAINERS,
+    scaledown_window=300,
+    timeout=300,
+)
+@modal.concurrent(max_inputs=1, target_inputs=1)
 class Screener:
     @modal.enter()
     def load(self) -> None:
