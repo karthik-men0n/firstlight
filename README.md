@@ -4,6 +4,8 @@
 
 FIRSTLIGHT screens every sector of a post-hurricane aerial image on Modal GPUs, then lets Claude investigate its own uncertainty: it requests full-resolution reinspection of the sectors it doubts, can rule candidates out, and returns up to three zones for human review. Built for the Modal general track of the UK AI Agents Lab Pre-Christmas Hack.
 
+**[Watch the two-minute demo](demo/firstlight-submission.mp4)**
+
 ![FIRSTLIGHT live interface](docs/screenshot.png)
 
 ## What the agent decides, what runs on Modal, what comes back

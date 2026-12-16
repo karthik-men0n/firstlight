@@ -5,6 +5,7 @@
   "description": "FIRSTLIGHT — AI disaster intelligence. From aerial imagery to evidence-backed inspection priorities.",
   "scripts": {
     "setup": "node scripts/setup.mjs",
+    "voice": "node scripts/spero-voice.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",

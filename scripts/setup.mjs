@@ -8,7 +8,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import { mergeEnv, parseAnthropicKey, parseModalToken } from "./keys.mjs";
+import { askHidden, mergeEnv, parseAnthropicKey, parseModalToken } from "./keys.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const windows = process.platform === "win32";
@@ -23,36 +23,6 @@ function fail(message) {
 
 function run(command, args, options = {}) {
   return spawnSync(command, args, { cwd: root, stdio: "inherit", ...options });
-}
-
-/** Reads one line without showing it. */
-function askHidden(question) {
-  process.stdout.write(question);
-  const { stdin } = process;
-  stdin.setRawMode(true);
-  stdin.setEncoding("utf8");
-  stdin.resume();
-  return new Promise((resolve) => {
-    let value = "";
-    const onData = (chunk) => {
-      for (const char of chunk) {
-        if (char === "\u0003") {
-          stdin.setRawMode(false);
-          process.stdout.write("\n");
-          process.exit(130);
-        }
-        if (char === "\r" || char === "\n") {
-          stdin.off("data", onData);
-          stdin.setRawMode(false);
-          stdin.pause();
-          process.stdout.write(value ? " received\n" : "\n");
-          return resolve(value.trim());
-        }
-        value = char === "\u007f" || char === "\b" ? value.slice(0, -1) : value + char;
-      }
-    };
-    stdin.on("data", onData);
-  });
 }
 
 if (!process.stdin.isTTY) fail("Run this in a terminal so you can paste your keys: npm run setup");
