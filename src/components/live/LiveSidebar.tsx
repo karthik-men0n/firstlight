@@ -277,7 +277,7 @@ export function LiveSidebar({
                   <div className="worker-meta">
                     {entry
                       ? `${entry.tiles}t · ${entry.jobs}j`
-                      : "T4 warm"}
+                      : "Waiting"}
                   </div>
                 </div>
               );

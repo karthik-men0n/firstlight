@@ -341,6 +341,8 @@ function CompleteState({
         </div>
       ) : null}
 
+      <AgentTrace decisions={run.decisions} running={false} thinking={false} />
+
       <Crops inspections={run.inspections} />
 
       <button className="benchmark-card" onClick={onOpenBenchmark} type="button">
