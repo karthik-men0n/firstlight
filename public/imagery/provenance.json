@@ -1,0 +1,56 @@
+{
+  "source": {
+    "collector": "NOAA National Geodetic Survey",
+    "flight": "20220929a",
+    "archive_url": "https://stormscdn.ngs.noaa.gov/downloads/20220929a_RGB.tar",
+    "tile": "20220929aC0820430w264330n.tif",
+    "byte_range": [
+      2249166336,
+      2257576243
+    ],
+    "tile_sha256": "3e48a16e61b4b15e169a8d2b516dafb134c791be9b95656be436e3b67ae16c2b",
+    "tile_dimensions": [
+      4707,
+      4707
+    ],
+    "landing_page": "https://oceanservice.noaa.gov/news/sep22/ngs-storm-imagery-ian.html",
+    "viewer": "https://storms.ngs.noaa.gov/storms/ian/index.html"
+  },
+  "overview": {
+    "asset": "/imagery/sanibel-overview.jpg",
+    "crop_box_in_source_px": [
+      1600,
+      700,
+      4000,
+      3100
+    ],
+    "output_px": [
+      1800,
+      1800
+    ],
+    "approximate_center": {
+      "lat": 26.4323,
+      "lon": -82.0422
+    }
+  },
+  "reinspection": {
+    "asset": "/imagery/sanibel-n7-reinspection.jpg",
+    "sector": "N7",
+    "crop_box_in_source_px": [
+      3550,
+      1600,
+      3700,
+      1750
+    ],
+    "native_crop_px": [
+      150,
+      150
+    ],
+    "output_px": [
+      1024,
+      1024
+    ],
+    "note": "Direct crop from the original capture, resampled for display."
+  },
+  "handling": "Resampled and contrast-adjusted for display. No generative imagery, no inpainting, and no content added or removed."
+}
