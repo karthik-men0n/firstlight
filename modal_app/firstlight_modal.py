@@ -26,10 +26,10 @@ APP_NAME = "firstlight"
 MODEL_ID = "openai/clip-vit-large-patch14"
 GPU = "T4"
 MAX_CONTAINERS = 4
-# Keep four T4 containers warm for demos and benchmarks. At Modal's published
-# example rate of $0.00015 per T4 GPU-second this is about $2.16/hour of GPU
-# time. Set MIN_CONTAINERS = 0 (and redeploy) when the demo is over.
-MIN_CONTAINERS = 4
+# 0 means GPUs start only when needed and stop after scaledown_window idle seconds.
+# Set this to 4 and redeploy before a demo or benchmark to keep four T4s warm; at
+# $0.00015 per T4 GPU-second that costs about $2.16/hour of GPU time, used or not.
+MIN_CONTAINERS = 0
 SCENE_PATH = "/root/scene.tif"
 LOCAL_SCENE = (
     Path(__file__).resolve().parent.parent

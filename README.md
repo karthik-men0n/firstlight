@@ -58,7 +58,7 @@ The benchmark is in [`src/data/benchmark.json`](src/data/benchmark.json) and is 
 
 End-to-end live runs measured in the browser took **19.2 s, 21.3 s and 23.5 s** across four GPU containers, including Claude planning, screening, four full-resolution reinspections and writing the assessment. An earlier run took 33.1 s: no containers were being kept warm, and the first one to start finished every batch before any others were ready. **The end-to-end path misses the original ten-second target; the benchmark above measures GPU screening only.**
 
-The worker keeps four T4 containers warm (`MIN_CONTAINERS = 4`), so the batches spread across all four straight away. Each container handles one batch at a time, which is Modal's default; `@modal.concurrent(max_inputs=1, target_inputs=1)` only states it explicitly. At Modal's published example rate of $0.00015 per T4 GPU-second, the warm pool is about **$2.16/hour** of GPU time. Set `MIN_CONTAINERS = 0` and redeploy when finished.
+These runs kept four T4 containers warm (`MIN_CONTAINERS = 4`), so the batches spread across all four straight away. The default is now `MIN_CONTAINERS = 0`: GPUs start only when needed, which costs nothing while idle but makes the first run slower. To repeat these results, set it to 4 and redeploy; at $0.00015 per T4 GPU-second, the warm pool costs about **$2.16/hour** of GPU time until you set it back. Each container handles one batch at a time, which is Modal's default; `@modal.concurrent(max_inputs=1, target_inputs=1)` only states it explicitly.
 
 ## Run it
 
