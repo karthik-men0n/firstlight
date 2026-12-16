@@ -8,7 +8,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import benchmark from "@/data/benchmark.json";
 import run from "@/data/story-run.json";
 import { GRID, SECTOR_IDS } from "@/lib/live/grid";
@@ -23,13 +22,6 @@ interface Beat {
   chapter: ChapterId;
   top: number;
 }
-
-const CHAPTERS: { id: ChapterId; number: string; label: string; short: string }[] = [
-  { id: "situation", number: "01", label: "Situation", short: "Before" },
-  { id: "task", number: "02", label: "Task", short: "Task" },
-  { id: "action", number: "03", label: "Action", short: "Action" },
-  { id: "result", number: "04", label: "Result", short: "Result" },
-];
 
 const SECTORS = run.sectors as Record<string, { score: number; order: number; gpu: number }>;
 const RANK = new Map(
@@ -479,10 +471,7 @@ export function StarStory() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const beatsRef = useRef<Beat[]>([]);
-  const currentRef = useRef(0);
   const targetRef = useRef(0);
-  const [beats, setBeats] = useState<Beat[]>([]);
-  const [current, setCurrent] = useState(0);
   const [overall, setOverall] = useState(0);
 
   const refreshBeats = useCallback(() => {
@@ -497,7 +486,6 @@ export function StarStory() {
       }))
       .sort((a, b) => a.top - b.top);
     beatsRef.current = list;
-    setBeats(list);
   }, []);
 
   useEffect(() => {
@@ -531,10 +519,6 @@ export function StarStory() {
       for (let i = 0; i < list.length; i++) {
         if (top + threshold >= list[i].top) index = i;
       }
-      if (index !== currentRef.current) {
-        currentRef.current = index;
-        setCurrent(index);
-      }
       if (Math.abs(top - list[index].top) < 6) {
         targetRef.current = index;
       }
@@ -548,7 +532,7 @@ export function StarStory() {
       cancelAnimationFrame(frame);
       scroller.removeEventListener("scroll", onScroll);
     };
-  }, [beats.length]);
+  }, []);
 
   const goToBeat = useCallback((index: number, instant = false) => {
     const list = beatsRef.current;
@@ -566,79 +550,99 @@ export function StarStory() {
     }
   }, []);
 
-  const goToChapter = useCallback(
-    (chapter: ChapterId) => {
-      const list = beatsRef.current;
-      const index = list.findIndex((beat) => beat.chapter === chapter);
-      if (index < 0) return;
-      goToBeat(index, Math.abs(index - targetRef.current) > 2);
-    },
-    [goToBeat],
-  );
-
-  // One wheel/trackpad gesture advances one beat. Without this, a small wheel
-  // nudge snaps back to the same beat and feels stuck.
+  // One wheel/trackpad gesture advances one beat. The lock is released only
+  // after the wheel stream has been quiet for 200ms, so long inertial swipes
+  // cannot advance a second time.
   useEffect(() => {
     const scroller = scrollRef.current;
     if (!scroller) return;
     let accumulated = 0;
-    let lastEvent = 0;
-    let lockedUntil = 0;
+    let lastWheelAt = Number.NEGATIVE_INFINITY;
+    let gestureLocked = false;
+    let unlockTimer: number | undefined;
+    const release = () => {
+      gestureLocked = false;
+      accumulated = 0;
+      unlockTimer = undefined;
+    };
+    const keepLockedUntilQuiet = () => {
+      if (unlockTimer !== undefined) window.clearTimeout(unlockTimer);
+      unlockTimer = window.setTimeout(release, 200);
+    };
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey) return;
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       event.preventDefault();
       const now = performance.now();
-      if (now < lockedUntil) {
-        accumulated = 0;
+      const gap = now - lastWheelAt;
+      lastWheelAt = now;
+      if (gestureLocked) {
+        keepLockedUntilQuiet();
         return;
       }
-      if (now - lastEvent > 180) accumulated = 0;
-      lastEvent = now;
+      if (gap > 200) accumulated = 0;
       accumulated += event.deltaY;
       if (Math.abs(accumulated) < 35) return;
       const direction = accumulated > 0 ? 1 : -1;
       accumulated = 0;
+      gestureLocked = true;
+      keepLockedUntilQuiet();
       const next = targetRef.current + direction;
       if (next < 0 || next >= beatsRef.current.length) return;
-      lockedUntil = now + 720;
       goToBeat(next);
     };
     scroller.addEventListener("wheel", onWheel, { passive: false });
-    return () => scroller.removeEventListener("wheel", onWheel);
+    return () => {
+      if (unlockTimer !== undefined) window.clearTimeout(unlockTimer);
+      scroller.removeEventListener("wheel", onWheel);
+    };
   }, [goToBeat]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
-      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      const input = target instanceof HTMLInputElement ? target : null;
+      const isRange = input?.type === "range";
+      const isTextEntry =
+        target &&
+        (target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          (target.tagName === "INPUT" && !isRange));
+      if (isTextEntry) return;
       if (event.repeat) return;
+      if (isRange && event.key === "Escape") {
+        input?.blur();
+        return;
+      }
       if (event.code === "Space" && target && ["BUTTON", "A"].includes(target.tagName)) return;
 
-      const nextKeys = ["ArrowDown", "ArrowRight", "PageDown", "Space"];
-      const prevKeys = ["ArrowUp", "ArrowLeft", "PageUp"];
-      if (nextKeys.includes(event.code) || nextKeys.includes(event.key)) {
+      const nextKeys = ["ArrowDown", "PageDown", "Space"];
+      const prevKeys = ["ArrowUp", "PageUp"];
+      const next =
+        nextKeys.includes(event.code) ||
+        nextKeys.includes(event.key) ||
+        (!isRange && (event.code === "ArrowRight" || event.key === "ArrowRight"));
+      const prev =
+        prevKeys.includes(event.code) ||
+        prevKeys.includes(event.key) ||
+        (!isRange && (event.code === "ArrowLeft" || event.key === "ArrowLeft"));
+      if (next) {
         event.preventDefault();
         goToBeat(targetRef.current + 1);
-      } else if (prevKeys.includes(event.code) || prevKeys.includes(event.key)) {
+      } else if (prev) {
         event.preventDefault();
         goToBeat(targetRef.current - 1);
-      } else if (event.key === "Home") {
+      } else if (!isRange && event.key === "Home") {
         event.preventDefault();
-        goToBeat(0);
-      } else if (event.key === "End") {
+        goToBeat(0, true);
+      } else if (!isRange && event.key === "End") {
         event.preventDefault();
-        goToBeat(beatsRef.current.length - 1);
+        goToBeat(beatsRef.current.length - 1, true);
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [goToBeat]);
-
-  const currentBeat = beats[current];
-  const activeChapter = currentBeat?.chapter ?? "situation";
-  const total = beats.length || 15;
-  const atEnd = current >= total - 1;
 
   return (
     <main className={styles.story}>
@@ -654,65 +658,6 @@ export function StarStory() {
           <Result />
         </div>
       </div>
-
-      <aside aria-label="Story navigation" className={styles.hud}>
-        <span aria-label={`Beat ${current + 1} of ${total}`} className={styles.hudCount}>
-          {String(current + 1).padStart(2, "0")}
-          <i>/</i>
-          {String(total).padStart(2, "0")}
-        </span>
-        <nav aria-label="Chapters" className={styles.chapters}>
-          {CHAPTERS.map((chapter) => (
-            <button
-              aria-current={activeChapter === chapter.id ? "step" : undefined}
-              className={`${styles.chapter} ${activeChapter === chapter.id ? styles.chapterActive : ""}`}
-              key={chapter.id}
-              onClick={() => goToChapter(chapter.id)}
-              title={`${chapter.number} ${chapter.label}`}
-              type="button"
-            >
-              <b>{chapter.number}</b>
-              <span className={styles.chapterLong}>{chapter.label}</span>
-              <span className={styles.chapterShort}>{chapter.short}</span>
-            </button>
-          ))}
-        </nav>
-        <span className={styles.keyHint}>
-          <kbd>Space</kbd> next
-        </span>
-        <span aria-hidden="true" className={styles.hudDivider} />
-        <div className={styles.hudControls}>
-          <button
-            aria-label="Previous beat"
-            className={styles.hudIconButton}
-            disabled={current <= 0}
-            onClick={() => goToBeat(targetRef.current - 1)}
-            title="Previous (↑)"
-            type="button"
-          >
-            <ChevronLeft size={17} />
-          </button>
-          <button
-            aria-label={atEnd ? "Replay story from the beginning" : "Next beat"}
-            className={styles.hudNext}
-            onClick={() => goToBeat(atEnd ? 0 : targetRef.current + 1, atEnd)}
-            title={atEnd ? "Replay" : "Next (Space or ↓)"}
-            type="button"
-          >
-            {atEnd ? (
-              <>
-                <RotateCcw size={13} />
-                <span>Replay</span>
-              </>
-            ) : (
-              <>
-                <span>Next</span>
-                <ChevronRight size={16} />
-              </>
-            )}
-          </button>
-        </div>
-      </aside>
     </main>
   );
 }

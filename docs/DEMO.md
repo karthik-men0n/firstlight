@@ -4,20 +4,19 @@ The `/story` page is the recommended route for the two-minute video. It replays 
 
 ## Recorded story route — recommended
 
-Open <http://localhost:3000/story>. The story has **15 snap-aligned beats**, one clean landing point per narration step. A chapter rail, beat counter, progress bar and Next/Previous controls sit at the bottom.
+Open <http://localhost:3000/story>. The story has **15 snap-aligned beats**, one clean landing point per narration step. There is no navigation bar; only a thin reading-progress line at the top.
 
 ### Controls
 
 | Action | Control |
 |---|---|
-| Next beat | `Space`, `↓`, `→`, `PageDown`, mouse wheel / trackpad down, or **Next** |
-| Previous beat | `↑`, `←`, `PageUp`, mouse wheel / trackpad up, or the back arrow |
-| Jump to a chapter | Click **Situation**, **Task**, **Action** or **Result** in the bottom rail |
+| Next beat | One mouse-wheel / trackpad gesture down, or `Space`, `↓`, `→`, `PageDown` |
+| Previous beat | One mouse-wheel / trackpad gesture up, or `↑`, `←`, `PageUp` |
 | First / last beat | `Home` / `End` |
-| Replay from the end | **Replay** |
-| Before/after sliders | Drag horizontally, or focus the image and use `←` / `→` |
+| Before/after sliders | Drag horizontally. After a pointer drag, focus returns to the story so the next key continues it |
+| Keyboard on a focused slider | `←` / `→` adjust the comparison; `Space`, `PageDown`, `↓` continue the story; `Escape` releases focus |
 
-One wheel gesture or key press advances exactly one beat. Chapter jumps of more than two beats jump immediately; short moves scroll smoothly. `prefers-reduced-motion` disables the transitions and animations.
+One wheel gesture or key press advances exactly one beat. A wheel lock stays active until the trackpad/wheel stream has been quiet for 200 ms, so long inertial swipes cannot jump two beats. `prefers-reduced-motion` disables the transitions and animations.
 
 ### 120-second shot list
 

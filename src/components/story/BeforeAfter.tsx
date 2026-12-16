@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./story.module.css";
 
 export function BeforeAfter({ sector, alt }: { sector: "p6" | "m6"; alt: string }) {
   const [split, setSplit] = useState(6);
+  const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div className={styles.compare} style={{ ["--split" as string]: `${split}%` }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,6 +21,8 @@ export function BeforeAfter({ sector, alt }: { sector: "p6" | "m6"; alt: string 
         max={100}
         min={0}
         onChange={(event) => setSplit(Number(event.target.value))}
+        onPointerUp={() => inputRef.current?.blur()}
+        ref={inputRef}
         type="range"
         value={split}
       />
