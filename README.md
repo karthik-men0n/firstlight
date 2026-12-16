@@ -74,9 +74,18 @@ Useful commands:
 
 ```bash
 npm run benchmark   # warm sequential vs parallel Modal benchmark -> src/data/benchmark.json
+npm run record-demo # narrated demo videos -> demo/*.mp4 (start the production server first)
 npm run check       # typecheck + unit tests + production build
 npm run build && npm run start
 ```
+
+## Demo videos
+
+- [`demo/firstlight-demo.mp4`](demo/firstlight-demo.mp4) — 2:17 narrated walkthrough of the recorded `/story` route, following the shot list in `docs/DEMO.md`. It makes no Modal or Claude calls.
+- [`demo/firstlight-batch-demo.mp4`](demo/firstlight-batch-demo.mp4) — 1:14 live multi-image demo of `/batch`, including a real Modal + Claude run, red/yellow priorities, and enlarged source-image close-ups.
+- The separate voiceover script is in [`demo/voiceover-script.md`](demo/voiceover-script.md), with machine-readable narration in `demo/narration.json` and matching `.srt` subtitles beside each video.
+
+`npm run record-demo` uses a production server on `http://127.0.0.1:3005`, Chrome, `ffmpeg`/`ffprobe`, and `edge-tts` installed in `.venv` (`python -m pip install edge-tts`). Intermediate files go to the gitignored `demo/.build/` folder.
 
 `npm run benchmark` uses the Modal credentials already saved in `.env.local`. It creates an ephemeral Modal app, runs the benchmark, and writes the report. Stop the deployed app first if your workspace GPU quota is tight; the deployed four-container pool and the benchmark pool together ask for eight T4s.
 

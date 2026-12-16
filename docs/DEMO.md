@@ -2,6 +2,8 @@
 
 The `/story` page is the recommended route for the two-minute video. It replays a real recorded run, so it makes no Modal or Claude calls and does not depend on a GPU cold start. A live-run script is kept below as a fallback.
 
+Rendered narrated clips are in `demo/`: `firstlight-demo.mp4` (2:17 story walkthrough), `firstlight-batch-demo.mp4` (1:14 live multi-image demo), and `voiceover-script.md`. Re-record both with `npm run record-demo` while the production server is running on port 3005.
+
 ## Recorded story route — recommended
 
 Open <http://localhost:3000/story>. The story has **15 snap-aligned beats**, one clean landing point per narration step. There is no navigation bar; only a thin reading-progress line at the top.

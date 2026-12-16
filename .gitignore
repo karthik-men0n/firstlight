@@ -17,6 +17,7 @@
 /coverage
 /test-results
 /playwright-report
+/demo/.build/
 
 # misc
 .DS_Store

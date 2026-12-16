@@ -1,0 +1,59 @@
+1
+00:00:03,276 --> 00:00:08,484
+After a hurricane, the hard question is not what happened. It is where to look first.
+
+2
+00:00:10,276 --> 00:00:15,508
+Then Hurricane Ian arrived. Same streets, two days after landfall.
+
+3
+00:00:17,276 --> 00:00:24,188
+One NOAA flight returned four hundred and fifty-two large images. Somebody has to study every one.
+
+4
+00:00:25,618 --> 00:00:30,466
+The hard part is not seeing. It is deciding what deserves attention first.
+
+5
+00:00:31,896 --> 00:00:36,768
+So take one of those images. Cape Coral, the day after landfall.
+
+6
+00:00:38,896 --> 00:00:45,760
+Check all of it. Two hundred and fifty-six sectors. No skipping water, trees, or empty ground.
+
+7
+00:00:47,190 --> 00:00:52,950
+Give people a short list. Three places at most, with evidence, doubts, and what to check.
+
+8
+00:00:54,380 --> 00:01:02,612
+Claude decides what to look for. Collapsed houses, debris, roofs torn off — contrasted with intact homes and construction.
+
+9
+00:01:04,042 --> 00:01:11,962
+Modal puts the image on four T4 GPUs. All two hundred and fifty-six sectors, scored in one point two seconds.
+
+10
+00:01:13,392 --> 00:01:19,392
+A high score is not an answer. Claude asks for closer looks at the four sectors it doubts.
+
+11
+00:01:21,392 --> 00:01:26,936
+Three to check. One ruled out. M6 looks like a house still being built.
+
+12
+00:01:29,392 --> 00:01:41,968
+From a whole neighborhood to three places, in seventeen point five seconds. Warm screening was three point eight times faster across four GPUs — one point six seconds, instead of six point one.
+
+13
+00:01:43,398 --> 00:01:53,118
+Its first choice was P6. But nine months earlier, that lot was empty, so it was probably still being built. The agent never saw the before picture.
+
+14
+00:01:56,398 --> 00:02:03,358
+M6 is the same story. An empty field before, which fits what the agent concluded after looking closer.
+
+15
+00:02:05,398 --> 00:02:13,414
+FIRSTLIGHT does not replace the people who decide. It gets them to the right picture sooner. Next, we give the agent the before picture too.

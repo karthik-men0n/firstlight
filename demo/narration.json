@@ -1,0 +1,130 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+4%",
+  "story": [
+    {
+      "id": "01",
+      "beat": 1,
+      "target": 7,
+      "text": "After a hurricane, the hard question is not what happened. It is where to look first."
+    },
+    {
+      "id": "02",
+      "beat": 2,
+      "target": 7,
+      "text": "Then Hurricane Ian arrived. Same streets, two days after landfall."
+    },
+    {
+      "id": "03",
+      "beat": 3,
+      "target": 6,
+      "text": "One NOAA flight returned four hundred and fifty-two large images. Somebody has to study every one."
+    },
+    {
+      "id": "04",
+      "beat": 4,
+      "target": 6,
+      "text": "The hard part is not seeing. It is deciding what deserves attention first."
+    },
+    {
+      "id": "05",
+      "beat": 5,
+      "target": 7,
+      "text": "So take one of those images. Cape Coral, the day after landfall."
+    },
+    {
+      "id": "06",
+      "beat": 6,
+      "target": 7,
+      "text": "Check all of it. Two hundred and fifty-six sectors. No skipping water, trees, or empty ground."
+    },
+    {
+      "id": "07",
+      "beat": 7,
+      "target": 7,
+      "text": "Give people a short list. Three places at most, with evidence, doubts, and what to check."
+    },
+    {
+      "id": "08",
+      "beat": 8,
+      "target": 8,
+      "text": "Claude decides what to look for. Collapsed houses, debris, roofs torn off — contrasted with intact homes and construction."
+    },
+    {
+      "id": "09",
+      "beat": 9,
+      "target": 8,
+      "text": "Modal puts the image on four T4 GPUs. All two hundred and fifty-six sectors, scored in one point two seconds."
+    },
+    {
+      "id": "10",
+      "beat": 10,
+      "target": 8,
+      "text": "A high score is not an answer. Claude asks for closer looks at the four sectors it doubts."
+    },
+    {
+      "id": "11",
+      "beat": 11,
+      "target": 8,
+      "text": "Three to check. One ruled out. M6 looks like a house still being built."
+    },
+    {
+      "id": "12",
+      "beat": 12,
+      "target": 8,
+      "text": "From a whole neighborhood to three places, in seventeen point five seconds. Warm screening was three point eight times faster across four GPUs — one point six seconds, instead of six point one."
+    },
+    {
+      "id": "13",
+      "beat": 13,
+      "target": 13,
+      "text": "Its first choice was P6. But nine months earlier, that lot was empty, so it was probably still being built. The agent never saw the before picture."
+    },
+    {
+      "id": "14",
+      "beat": 14,
+      "target": 9,
+      "text": "M6 is the same story. An empty field before, which fits what the agent concluded after looking closer."
+    },
+    {
+      "id": "15",
+      "beat": 15,
+      "target": 12,
+      "text": "FIRSTLIGHT does not replace the people who decide. It gets them to the right picture sooner. Next, we give the agent the before picture too."
+    }
+  ],
+  "batch": [
+    {
+      "id": "01",
+      "text": "A disaster is not one picture. It is hundreds. FIRSTLIGHT now triages several aerial images at once. Here are eight post-hurricane NOAA scenes."
+    },
+    {
+      "id": "02",
+      "text": "Claude looks at every image, and decides what to search for. Modal sends one GPU job per image in parallel."
+    },
+    {
+      "id": "03",
+      "text": "All eight images are scored at the same time across four T4 GPUs. Six seconds of work, finished in under two."
+    },
+    {
+      "id": "04",
+      "text": "The timeline uses timestamps recorded inside each container, so you can see the four GPUs overlap."
+    },
+    {
+      "id": "05",
+      "text": "Claude then ranks the images for human review. Red means open first. Yellow means check next."
+    },
+    {
+      "id": "06",
+      "text": "It puts likely wreckage first: flattened beachfront blocks, boats piled against the marina, and flooding around homes."
+    },
+    {
+      "id": "07",
+      "text": "Scroll to increased resolution, and each affected area opens into an enlarged crop taken directly from the source image. No generated pixels."
+    },
+    {
+      "id": "08",
+      "text": "Every finding is a candidate that a human still verifies. FIRSTLIGHT gets people to the right picture sooner."
+    }
+  ]
+}

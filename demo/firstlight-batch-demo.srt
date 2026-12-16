@@ -1,0 +1,31 @@
+1
+00:00:03,310 --> 00:00:13,150
+A disaster is not one picture. It is hundreds. FIRSTLIGHT now triages several aerial images at once. Here are eight post-hurricane NOAA scenes.
+
+2
+00:00:14,730 --> 00:00:22,578
+Claude looks at every image, and decides what to search for. Modal sends one GPU job per image in parallel.
+
+3
+00:00:23,108 --> 00:00:31,436
+All eight images are scored at the same time across four T4 GPUs. Six seconds of work, finished in under two.
+
+4
+00:00:31,966 --> 00:00:38,422
+The timeline uses timestamps recorded inside each container, so you can see the four GPUs overlap.
+
+5
+00:00:38,952 --> 00:00:45,480
+Claude then ranks the images for human review. Red means open first. Yellow means check next.
+
+6
+00:00:46,010 --> 00:00:53,714
+It puts likely wreckage first: flattened beachfront blocks, boats piled against the marina, and flooding around homes.
+
+7
+00:00:54,244 --> 00:01:03,532
+Scroll to increased resolution, and each affected area opens into an enlarged crop taken directly from the source image. No generated pixels.
+
+8
+00:01:04,062 --> 00:01:10,662
+Every finding is a candidate that a human still verifies. FIRSTLIGHT gets people to the right picture sooner.
